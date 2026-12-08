@@ -1,0 +1,15 @@
+description: Incident-service asks which organization handles INTERNET incidents
+name: shouldRouteInternetToTunisieTelecom
+request:
+  method: GET
+  urlPath: /api/organizations/routing
+  queryParameters:
+    category: INTERNET
+response:
+  status: 200
+  headers:
+    Content-Type: application/json
+  body:
+    organizationId: 3
+    name: "Tunisie Telecom"
+    category: "INTERNET"

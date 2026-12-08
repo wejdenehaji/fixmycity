@@ -1,0 +1,37 @@
+server:
+  port: 8083
+  error:
+    include-message: always
+spring:
+  application:
+    name: incident-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/incident_db}
+    username: ${DB_USER:fixmycity}
+    password: ${DB_PASSWORD:fixmycity}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+  rabbitmq:
+    host: ${RABBIT_HOST:localhost}
+    port: 5672
+    username: ${RABBIT_USER:guest}
+    password: ${RABBIT_PASSWORD:guest}
+    listener:
+      simple:
+        default-requeue-rejected: false
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-me-please-use-at-least-32-characters-long-secret-key}
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+  instance:
+    prefer-ip-address: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
